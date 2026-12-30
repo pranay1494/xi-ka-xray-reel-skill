@@ -10,6 +10,7 @@
 | `title(c,t,1)` | Series title. `gapSlot` in team.json is the slot that glows red |
 | `row(c,t,ids,times,heading)` | Cards that resize as each player joins, up to 3. Id `'gap'` is the empty red slot |
 | `card(...)` | One card. The scan bar turns the skeleton into the player |
+| `ball(c,x,y,r,n)`, `bat(c,size)` | The icons on their own, for example two bats clashing in a hook or balls flying for sixes. Change `n`, the way the seam faces, with time to turn the ball |
 | `stamp(c,text,x,y,size,colour,t,when,tilt)` | Rubber stamp. For a verdict, not for decoration |
 | `impact`, `bench`, `slots`, `report`, `board`, `next` | Impact sub, backups, overseas, report card, full XI, next team strip |
 | `fracture(...)` | The bone break. Once per reel, on the real gap |

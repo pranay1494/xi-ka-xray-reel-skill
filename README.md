@@ -52,7 +52,7 @@ Your opinion matters most. The best reels started from a line like "where will S
 4. **Script.** 13 to 15 lines and 180 to 205 words. The hook is one name plus one question, in 14 words or fewer.
 5. **Voice.** Record three takes. Write every spoken word in Devanagari, even English ones (प्लेयर, not "player"). Latin spelling is what causes an English accent.
 6. **Pace.** `pace.py` picks the best take, shortens long pauses and speeds up slow lines. Aim for 2.9 words a second or faster on every line.
-7. **Photos.** Search Wikimedia Commons and look at every face yourself. If there is no free photo, the skill draws a figure. Then look at every cut-out close up with `edges.py`. A coloured rim around the hair or a missing shoulder makes the whole reel look cheap.
+7. **Photos.** Search Wikimedia Commons and look at every face yourself. If there is no free photo, the skill shows an icon instead: a bat for a batter, a flying ball for a pacer, a revolving ball for a spinner. Then look at every cut-out close up with `edges.py`. A coloured rim around the hair or a missing shoulder makes the whole reel look cheap.
 8. **Scenes.** Copy the template and hang each move on a spoken word. Something new should appear every 2 to 3 seconds.
 9. **Sound, video and cover.** The skill mixes the sound, draws every frame and makes the cover.
 10. **Check.** Look at every scene, listen once, and compare every number on screen with your facts.
