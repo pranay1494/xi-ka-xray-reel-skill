@@ -1,0 +1,6 @@
+// TEAM_DIR=<team> node render.js <part> <parts>   renders one quarter of the reel, with motion blur on the fast moments
+const X=require('./lib.js'),{spawn}=require('child_process');const [,,wi,wn]=process.argv.map(Number);(async()=>{await X.init();const S=require(X.DIR+'/scenes.js'),fps=30,N=Math.floor(S.dur*fps),a=Math.floor(N*wi/wn),b=Math.floor(N*(wi+1)/wn);
+const k=X.createCanvas(1080,1920),c=k.getContext('2d'),m=X.createCanvas(1080,1920),q=m.getContext('2d');
+const ff=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s','1080x1920','-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','14','-pix_fmt','yuv420p','-threads','1',`${X.DIR}/seg${wi}.mp4`],{stdio:['pipe','inherit','inherit']});
+for(let f=a;f<b;f++){const t=f/fps;let src=k;if(S.fast.some(r=>t>=r[0]&&t<=r[1])){const n=5;for(let i=0;i<n;i++){S.frame(c,Math.max(0,t+(i/n-.4)/60));q.globalAlpha=1/(i+1);q.drawImage(k,0,0)}src=m}else S.frame(c,t);
+ const d=src.data();if(!ff.stdin.write(Buffer.from(d)))await new Promise(r=>ff.stdin.once('drain',r))}ff.stdin.end();const code=await new Promise(r=>ff.on('close',r));console.log('part',wi,'frames',b-a,'exit',code);process.exit(code)})().catch(e=>{console.error(e);process.exit(1)})
