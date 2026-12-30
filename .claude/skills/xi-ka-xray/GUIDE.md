@@ -18,7 +18,7 @@ Your opinion matters most. The best reels started from a line like "where will S
 | | |
 |---|---|
 | Computer | Tested on Linux with 4 processor cores and 15 GB memory. Not tested on Mac or Windows. A Claude Code cloud session also works. |
-| Free space | About 16 GB, mostly for the voice |
+| Free space | About 17 GB, mostly for the voice |
 | Graphics card | Not needed |
 | Installed first | Node.js 22, ffmpeg 6, git and uv. The skill's setup script installs the rest. |
 | Paid tools or keys | None for the tools below. You only pay for Claude. |
@@ -31,12 +31,12 @@ Your opinion matters most. The best reels started from a line like "where will S
 |---|---|---|
 | Research, script, scenes, running everything | Claude Code with this skill | Paid Claude plan |
 | Squad, prices, last season's numbers | Wikipedia pages, then ESPNcricinfo, Cricbuzz and news through web search | Free to read |
-| Voice | Maya 2 Native, voice "Anirban", with the Mimi audio model | Apache 2.0, and CC BY 4.0 for Mimi |
+| Voice | [Maya 2 Native](https://huggingface.co/maya-research/maya2-native), voice "Anirban", with the [Mimi](https://huggingface.co/kyutai/mimi) audio model | Apache 2.0, and CC BY 4.0 for Mimi |
 | Checking what was said | Whisper large-v3 turbo, run with sherpa-onnx | MIT, Apache 2.0 |
 | Timing every word | Vakyansh Hindi wav2vec2 | MIT |
 | Running the voice models | Python with PyTorch, Transformers, NumPy, SciPy and SoundFile | Open source |
 | Player photos | Wikimedia Commons | Different for every photo |
-| Removing photo backgrounds | U²-Net person model (from rembg), run with ONNX Runtime and Pillow | Apache 2.0, MIT |
+| Removing photo backgrounds | [BiRefNet portrait](https://github.com/ZhengPeng7/BiRefNet), run with ONNX Runtime. PyMatting cleans the hair edge. | MIT |
 | Drawing every frame | Node.js with @napi-rs/canvas | MIT |
 | Music and sound effects | Made by the skill's own `audio.py`. No downloaded songs. | Yours to use |
 | Joining video and sound | ffmpeg | Open source |
@@ -50,7 +50,7 @@ Your opinion matters most. The best reels started from a line like "where will S
 4. **Script.** 13 to 15 lines and 180 to 205 words. The hook is one name plus one question, in 14 words or fewer.
 5. **Voice.** Record three takes. Write every spoken word in Devanagari, even English ones (प्लेयर, not "player"). Latin spelling is what causes an English accent.
 6. **Pace.** `pace.py` picks the best take, shortens long pauses and speeds up slow lines. Aim for 2.9 words a second or faster on every line.
-7. **Photos.** Search Wikimedia Commons and look at every face yourself. If there is no free photo, the skill draws a figure.
+7. **Photos.** Search Wikimedia Commons and look at every face yourself. If there is no free photo, the skill draws a figure. Then look at every cut-out close up with `edges.py`. A coloured rim around the hair or a missing shoulder makes the whole reel look cheap.
 8. **Scenes.** Copy the template and hang each move on a spoken word. Something new should appear every 2 to 3 seconds.
 9. **Sound, video and cover.** The skill mixes the sound, draws every frame and makes the cover.
 10. **Check.** Look at every scene, listen once, and compare every number on screen with your facts.
@@ -74,6 +74,8 @@ python3 scripts/photos.py cat "Ben Stokes"
 python3 scripts/photos.py get photos stokes="File name.jpg"
 work/check-env/bin/python scripts/cut.py work photos 04-kkr stokes
 python3 scripts/grid.py 04-kkr grid.png stokes
+python3 scripts/grid.py 04-kkr set stokes=0.485,0.055,0.575
+work/check-env/bin/python scripts/edges.py 04-kkr edges.png
 TEAM_DIR=04-kkr node engine/still.js sheet.png auto 7 0.3
 TEAM_DIR=04-kkr node engine/cues.js
 work/voice-env/bin/python engine/audio.py 04-kkr
@@ -106,5 +108,6 @@ Change these before your first reel, so your page does not look like a copy of s
 | Voice drags in places | Join lists into one flowing sentence, then run `pace.py` |
 | Last lines sound slurred | Scripts over 45 seconds are recorded in two halves with `--split` |
 | Wikimedia says "too busy" | Use `photos.py cat` instead of `find`, or wait |
+| Coloured rim around a player's hair | Download the largest version of the photo, cut it again, then check with `edges.py` |
 | Photo shows the wrong player | It happens. One filed under Rickelton was really Starc. Check the shirt and the face. |
 | "Biggest buy" turns out false | Compare with every team, not just this one |
